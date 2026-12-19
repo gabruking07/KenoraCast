@@ -1,0 +1,66 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KenoraCast.Core", "src\KenoraCast.Core\KenoraCast.Core.csproj", "{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D01}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KenoraCast.Services", "src\KenoraCast.Services\KenoraCast.Services.csproj", "{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D02}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KenoraCast.UI", "src\KenoraCast.UI\KenoraCast.UI.csproj", "{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D03}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KenoraCast.Tests", "tests\KenoraCast.Tests\KenoraCast.Tests.csproj", "{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D04}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KenoraCast.Network", "src\KenoraCast.Network\KenoraCast.Network.csproj", "{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D05}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KenoraCast.Rendering", "src\KenoraCast.Rendering\KenoraCast.Rendering.csproj", "{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D06}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KenoraCast.Audio", "src\KenoraCast.Audio\KenoraCast.Audio.csproj", "{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D07}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KenoraCast.Settings", "src\KenoraCast.Settings\KenoraCast.Settings.csproj", "{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D08}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KenoraCast.OBS", "src\KenoraCast.OBS\KenoraCast.OBS.csproj", "{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D09}"
+EndProject
+Global
+GlobalSection(SolutionConfigurationPlatforms) = preSolution
+Debug|Any CPU = Debug|Any CPU
+Release|Any CPU = Release|Any CPU
+EndGlobalSection
+GlobalSection(ProjectConfigurationPlatforms) = postSolution
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D02}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D02}.Debug|Any CPU.Build.0 = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D03}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D03}.Debug|Any CPU.Build.0 = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D04}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D04}.Debug|Any CPU.Build.0 = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D05}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D05}.Debug|Any CPU.Build.0 = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D06}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D06}.Debug|Any CPU.Build.0 = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D07}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D07}.Debug|Any CPU.Build.0 = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D08}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D08}.Debug|Any CPU.Build.0 = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D09}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D09}.Debug|Any CPU.Build.0 = Debug|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D01}.Release|Any CPU.Build.0 = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D02}.Release|Any CPU.ActiveCfg = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D02}.Release|Any CPU.Build.0 = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D03}.Release|Any CPU.ActiveCfg = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D03}.Release|Any CPU.Build.0 = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D04}.Release|Any CPU.ActiveCfg = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D04}.Release|Any CPU.Build.0 = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D05}.Release|Any CPU.ActiveCfg = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D05}.Release|Any CPU.Build.0 = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D06}.Release|Any CPU.ActiveCfg = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D06}.Release|Any CPU.Build.0 = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D07}.Release|Any CPU.ActiveCfg = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D07}.Release|Any CPU.Build.0 = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D08}.Release|Any CPU.ActiveCfg = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D08}.Release|Any CPU.Build.0 = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D09}.Release|Any CPU.ActiveCfg = Release|Any CPU
+{18C3C1A8-BD7C-40DB-8BFB-7BFFBA6E1D09}.Release|Any CPU.Build.0 = Release|Any CPU
+EndGlobalSection
+EndGlobal

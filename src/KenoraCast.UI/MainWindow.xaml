@@ -1,0 +1,12 @@
+<Window
+    x:Class="KenoraCast.UI.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:KenoraCast.UI"
+    Title="KenoraCast">
+  <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" Padding="32" RowDefinitions="Auto,*,Auto" RowSpacing="26">
+    <StackPanel Spacing="5"><TextBlock Text="KENORACAST" FontSize="15" FontWeight="SemiBold" Opacity=".7"/><TextBlock Text="{x:Bind ViewModel.ReceiverName, Mode=OneWay}" FontSize="30" FontWeight="SemiBold"/><TextBlock Text="{x:Bind ViewModel.CurrentIp, Mode=OneWay}" Opacity=".65"/></StackPanel>
+    <Border Grid.Row="1" CornerRadius="18" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" Padding="28"><Grid RowDefinitions="*,Auto"><StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12"><FontIcon Glyph="&#xE7F4;" FontSize="64" HorizontalAlignment="Center"/><TextBlock Text="{x:Bind ViewModel.Status, Mode=OneWay}" FontSize="22" HorizontalAlignment="Center"/><TextBlock Text="{x:Bind ViewModel.Device, Mode=OneWay}" Opacity=".7" HorizontalAlignment="Center"/></StackPanel><Grid Grid.Row="1" ColumnDefinitions="*,*,*,*"><local:MetricTile Label="Resolution" Value="{x:Bind ViewModel.Resolution, Mode=OneWay}"/><local:MetricTile Grid.Column="1" Label="Frame rate" Value="{x:Bind ViewModel.Fps, Mode=OneWay}"/><local:MetricTile Grid.Column="2" Label="Latency" Value="{x:Bind ViewModel.Latency, Mode=OneWay}"/><local:MetricTile Grid.Column="3" Label="Bitrate" Value="{x:Bind ViewModel.Bitrate, Mode=OneWay}"/></Grid></Grid></Border>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12"><Button Content="Stop receiver" Command="{x:Bind ViewModel.StopCommand}"/><Button Content="Settings" IsEnabled="False" ToolTipService.ToolTip="Settings page is available in the next UI module."/></StackPanel>
+  </Grid>
+</Window>

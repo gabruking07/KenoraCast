@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>KenoraCast.Setup</AssemblyName>
+    <RootNamespace>KenoraCast.Installer</RootNamespace>
+    <ApplicationIcon>..\..\assets\KenoraCast.ico</ApplicationIcon>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\assets\KenoraCast.png" LogicalName="KenoraCast.Installer.Banner.png" />
+    <EmbeddedResource Include="Assets\KenoraCast-payload.zip" LogicalName="KenoraCast.Installer.Payload.zip" />
+  </ItemGroup>
+</Project>
