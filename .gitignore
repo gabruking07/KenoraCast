@@ -1,10 +1,7 @@
 bin/
 obj/
-dist/
 .dotnet/
 .dotnet-cli/
 .windows-sdk/
 .vs/
 *.user
-ThirdParty/AirPlayBackend/*.exe
-ThirdParty/AirPlayBackend/*.dll
