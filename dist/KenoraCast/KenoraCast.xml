@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>KenoraCast</name>
+    </assembly>
+    <members>
+        <member name="T:KenoraCast.Launcher.ConnectionManager">
+            <summary>Chooses the preferred transport and monitors optional iPhone USB tooling.</summary>
+        </member>
+        <member name="T:KenoraCast.Launcher.Program">
+            <summary>Starts the bundled UxPlay receiver and presents available local telemetry.</summary>
+        </member>
+    </members>
+</doc>

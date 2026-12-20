@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>KenoraCast.Setup</name>
+    </assembly>
+    <members>
+        <member name="T:KenoraCast.Installer.Program">
+            <summary>Installs the self-contained Kenora Cast receiver and creates user-level shortcuts.</summary>
+        </member>
+    </members>
+</doc>

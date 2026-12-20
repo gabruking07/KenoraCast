@@ -1,0 +1,64 @@
+KENORA CAST - IMPLEMENTATION GUIDE
+==================================
+
+1. PURPOSE
+Kenora Cast is a Windows launcher and status dashboard for iPhone/iPad AirPlay screen mirroring. It does not implement Apple's proprietary AirPlay protocol. It starts the separately licensed UxPlay receiver that is bundled in ThirdParty/AirPlayBackend.
+
+2. WHAT THE USER RUNS
+KenoraCast.Setup.exe is the one-time installer. It expands the self-contained Kenora Cast application under the current user's LocalAppData\Programs\Kenora Cast folder and creates Desktop and Start Menu shortcuts. KenoraCast.exe is the installed application.
+
+3. STARTUP SEQUENCE
+  a. The user opens Kenora Cast from a shortcut.
+  b. The launcher displays requested resolution and maximum frame-rate choices.
+  c. The user clicks Start Kenora Cast.
+  d. The launcher starts uxplay-windows.exe with the advertised name "Kenora Cast".
+  e. UxPlay advertises AirPlay services on the local network. The iPhone can then find Kenora Cast in Control Center > Screen Mirroring.
+  f. When the user selects Kenora Cast on the iPhone, UxPlay receives, decodes, and displays the stream in its own receiver window.
+
+4. QUALITY SETTINGS
+The launcher passes -s WIDTHxHEIGHT@FPS and -fps FPS to UxPlay. These are requests to the client, not guarantees: the iPhone may send a lower resolution or frame-rate if its hardware, Wi-Fi, or display cannot support the request.
+  - 720p: 1280x720
+  - 1080p: 1920x1080
+  - 2K: 2560x1440, enables UxPlay HEVC support
+  - 4K: 3840x2160, enables UxPlay HEVC support
+  - 30 / 60 / 90 FPS: maximum requested frame-rate
+
+5. DASHBOARD METRICS
+  - Ping/quality: an ICMP round-trip measurement to 1.1.1.1. Good is <=40 ms, Normal is <=100 ms, and Bad is above 100 ms or no reply. This is a PC network-health indicator, not exact iPhone-to-PC latency.
+  - Network speed: current total traffic through active PC network adapters.
+  - CPU usage: sampled CPU consumption of the UxPlay process.
+  - Connection duration: elapsed time since the UxPlay receiver was started.
+  - FPS and resolution: requested maximums. UxPlay may report actual performance in its own diagnostics, but the bundled Windows build does not provide a stable machine-readable telemetry API to the launcher.
+  - Bitrate, GPU usage, device name/model, iOS version, battery and Wi-Fi signal: displayed as unavailable when the AirPlay/UxPlay backend does not provide them. This is intentional; the app does not fabricate device or performance data.
+
+6. KEY FOLDERS
+  - src/KenoraCast.Launcher: working Windows Forms launcher/dashboard.
+  - ThirdParty/AirPlayBackend: UxPlay executable and all dependent DLLs/plugins.
+  - dist/KenoraCast: portable self-contained app output.
+  - dist/Installer: one-time setup executable output.
+  - src/KenoraCast.UI: the separate WinUI 3 architecture foundation. It requires the Windows SDK/XAML toolchain to build.
+
+7. SECURITY AND NETWORKING
+Allow uxplay-windows.exe through Windows Firewall on private networks. Keep the phone and PC on the same local network. Kenora Cast is currently unsigned, so Windows SmartScreen may require More info > Run anyway. UxPlay is GPLv3-licensed; preserve its license material when distributing the application.
+
+8. SHARING TO ANOTHER LAPTOP
+Use only the single file named KenoraCast.Setup.exe from the dist\Installer folder. It already contains the Kenora Cast application, the UxPlay backend, all bundled DLLs/plugins, and this app.txt guide.
+  a. Copy KenoraCast.Setup.exe to the other Windows laptop using a USB drive, OneDrive, Google Drive, email (if size limits allow), or another trusted transfer method.
+  b. On that laptop, double-click KenoraCast.Setup.exe.
+  c. If Microsoft Defender SmartScreen appears, use More info > Run anyway only if the EXE came directly from your trusted copy.
+  d. The installer creates Desktop and Start Menu shortcuts named Kenora Cast.
+  e. Open Kenora Cast from the shortcut, choose quality settings, and click Start Kenora Cast.
+  f. Permit the Windows Firewall prompt on Private networks.
+  g. Put the iPhone and laptop on the same Wi-Fi, then choose Kenora Cast in iPhone Control Center > Screen Mirroring.
+
+The portable KenoraCast.exe is not intended to be copied by itself: it requires its adjacent ThirdParty folder. KenoraCast.Setup.exe is the correct single-file item to share.
+
+9. CONNECTION MANAGER AND USB STATUS
+Kenora Cast offers Auto (prefer USB), Wireless AirPlay, and USB Mirroring connection preferences. The Connection Manager periodically checks for an iPhone connected by USB and validates its trusted pairing when the optional libimobiledevice tools are supplied in ThirdParty\UsbBackend. Required files are idevice_id.exe and idevicepair.exe plus their dependencies.
+
+UxPlay remains the built-in AirPlay video receiver. When iPhone Personal Hotspot exposes a USB Ethernet adapter, USB Mirroring mode runs AirPlay over that local cable network and binds UxPlay to the adapter's IPv4 address. The video is therefore transported over the USB cable rather than Wi-Fi. It is still AirPlay; it does not use mobile internet for the local screen stream. The iPhone must show Personal Hotspot as active and Kenora Cast must be selected in iPhone Control Center > Screen Mirroring.
+
+libimobiledevice supports richer USB discovery and trust validation when its optional tools are placed in ThirdParty\UsbBackend. It does not provide a separate live iPhone screen-video feed.
+
+10. UNINSTALL
+The installer registers Kenora Cast in Windows Settings > Apps > Installed apps. Select Kenora Cast and choose Uninstall. This removes the installed application, its Desktop and Start Menu shortcuts, and the Windows installed-app entry for the current user.
